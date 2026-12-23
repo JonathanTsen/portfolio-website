@@ -1,0 +1,18 @@
+---
+import { PROFILE } from '../data/resume';
+---
+
+<header id="top">
+  <a class="brand" href="/" id="brand">
+    Jonathan Tsen
+  </a>
+  <nav aria-label="Main">
+    <a href={PROFILE.resumePdf} download={PROFILE.resumePdfName}>
+      Resume
+    </a>
+    <button class="needs-js" type="button" data-terminal>
+      Terminal
+    </button>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>

@@ -1,0 +1,58 @@
+---
+// Where the text meets the map. The page is a stack of coloured sheets; the sea lies on it, cut along the same
+// line as the top sheet, and the next two sheets show underneath. route.ts keeps their colours in step.
+// Drawn upright (beside the map) and lying down (under it, on phones).
+import { wave } from './wave';
+
+const SHEETS = [
+  [68, 0.6, 7],
+  [46, 1.0, 7],
+  [22, 1.5, 6],
+] as const;
+const f = (n: number) => n.toFixed(1);
+const upright = SHEETS.map(([at, seed, amp]) =>
+  wave(seed, amp).map((p) => `${f(at + p.d)},${f(p.t * 1000)}`),
+);
+const lying = SHEETS.map(([at, seed, amp]) =>
+  wave(seed, amp).map((p) => `${f(p.t * 1000)},${f(100 - at - p.d)}`),
+);
+
+// Shadows are a few faint strokes, cheaper to repaint with every change of colour than a blur filter.
+const SHADE = [3, 8, 14];
+
+const [at, seed, amp] = SHEETS[2];
+const top = wave(seed, amp);
+const clipUpright = `polygon(100% 0, ${top
+  .map((p) => `calc(var(--edge-w) * ${((at + p.d) / 100).toFixed(4)}) ${f(p.t * 100)}%`)
+  .join(', ')}, 100% 100%)`;
+const clipLying = `polygon(0 0, ${top
+  .map((p) => `${f(p.t * 100)}% calc(100% - ${((at + p.d) * 0.3).toFixed(1)}px)`)
+  .join(', ')}, 100% 0)`;
+const clip = `--clip-upright: ${clipUpright}; --clip-lying: ${clipLying}`;
+---
+
+<div class="sea" style={clip} aria-hidden="true"></div>
+<div class="edge" id="edge" style={clip} aria-hidden="true">
+  <svg class="edge-upright" viewBox="0 0 100 1000" preserveAspectRatio="none">
+    {upright.map((p) => (
+      <g>
+        {SHADE.map((w) => (
+          <polyline class="shade" points={p.join(' ')} stroke-width={w} />
+        ))}
+        <path d={`M-60,0 L${p.join(' L')} L-60,1000Z`} />
+      </g>
+    ))}
+    <polyline class="core" points={upright[2]!.join(' ')} />
+  </svg>
+  <svg class="edge-lying" viewBox="0 0 1000 100" preserveAspectRatio="none">
+    {lying.map((p) => (
+      <g>
+        {SHADE.map((w) => (
+          <polyline class="shade" points={p.join(' ')} stroke-width={w} />
+        ))}
+        <path d={`M0,160 L${p.join(' L')} L1000,160Z`} />
+      </g>
+    ))}
+    <polyline class="core" points={lying[2]!.join(' ')} />
+  </svg>
+</div>

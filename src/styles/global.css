@@ -1,0 +1,947 @@
+/* The page: the island on the right, the text on one more stack of card on the left. The colours are the
+   island's own; the launch screen and the terminal keep their dark palette (deploy.css). */
+:root {
+  --sea: #1f7288;
+  --panel: #0f4a5e;
+  --text: #fff;
+  --paper: #fffdf6;
+  --sign-ink: #1d3038;
+  --bus: #ffc52e;
+  --panel-w: clamp(430px, 41vw, 640px);
+  --edge-w: 92px;
+  --gutter: clamp(28px, 4.4vw, 72px);
+  --sign: 'National Park Variable', 'Trebuchet MS', sans-serif;
+  --display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --read: 'Source Serif 4 Variable', Georgia, serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background: var(--sea);
+  color-scheme: dark;
+}
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font: 450 18px/1.5 var(--sign);
+}
+::selection {
+  background: var(--bus);
+  color: #0c2f3c;
+}
+:focus-visible {
+  outline: 3px solid var(--bus);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--bus);
+  color: #0c2f3c;
+  transform: translateY(-200%);
+}
+.skip:focus-visible {
+  transform: none;
+}
+html:not(.js) .needs-js {
+  display: none;
+}
+
+/* ---------- links ---------- */
+a,
+.link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--hi, var(--bus));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+a:hover,
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+.link {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  margin-top: 22px;
+  list-style: none;
+}
+.links :is(a, .link) {
+  display: inline-block;
+  padding: 8px 0;
+  font-weight: 650;
+}
+
+/* ---------- the map ---------- */
+.map {
+  position: fixed;
+  inset: 0 0 0 calc(var(--panel-w) + var(--edge-w) * 0.4);
+}
+.map canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.map-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding-left: var(--edge-w);
+}
+.map.live .map-still {
+  display: none;
+}
+.labels {
+  position: relative;
+  z-index: 1;
+  opacity: var(--labels, 0);
+}
+.labels-off .labels {
+  visibility: hidden;
+}
+.labels a {
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-decoration: none;
+}
+/* a paper sign on a pin */
+.labels span {
+  position: absolute;
+  bottom: 13px;
+  left: 0;
+  padding: 5px 11px 6px;
+  background: #fffdf6;
+  color: #1d3038;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(12, 47, 60, 0.28);
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% calc(100% + 13px);
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background-color 0.15s;
+}
+.labels span::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 13px;
+  background: #fffdf6;
+}
+.labels .up span {
+  transform: translateX(-50%);
+}
+.labels a:is(:hover, :focus-visible) span {
+  background: var(--bus);
+}
+.labels a:focus-visible {
+  outline: 0;
+}
+.labels a:focus-visible span {
+  outline: 3px solid #0c2f3c;
+}
+
+/* ---------- where the text meets the map (Edge.astro) ---------- */
+.sea,
+.edge {
+  position: fixed;
+  inset: 0 0 0 var(--panel-w);
+  clip-path: var(--clip-upright);
+  pointer-events: none;
+}
+/* No wider than the sheets it shows: this one is repainted as they change colour. */
+.edge {
+  right: auto;
+  width: calc(var(--edge-w) + 16px);
+}
+/* Bottom to top: the sheets (up to 20), sea, map, edge, the papers glued on the sheets, the header. */
+.sea {
+  z-index: 30;
+  background: var(--sea);
+}
+.map {
+  z-index: 31;
+}
+.edge {
+  z-index: 32;
+}
+.edge svg {
+  position: absolute;
+  overflow: visible;
+}
+.edge-upright {
+  top: 0;
+  left: 0;
+  width: var(--edge-w);
+  height: 100%;
+}
+.edge-lying {
+  display: none;
+}
+.edge path {
+  transition: fill 0.5s;
+}
+.edge .shade {
+  fill: none;
+  stroke: rgba(5, 30, 40, 0.13);
+  vector-effect: non-scaling-stroke;
+  transform: translate(3px, 0);
+}
+.edge g:nth-child(1) path {
+  fill: var(--sheet-2, #a04a2a);
+}
+.edge g:nth-child(2) path {
+  fill: var(--sheet-1, #7d3b27);
+}
+.edge .core {
+  fill: none;
+  stroke: var(--core, #57808e);
+  stroke-width: 9px;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.5s;
+}
+
+/* a white sign over the sheets, like the ones on the map */
+header {
+  position: fixed;
+  z-index: 40;
+  top: 16px;
+  left: calc(var(--gutter) - 18px);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  width: calc(var(--panel-w) - var(--gutter) + 18px);
+  padding: 7px 18px 8px;
+  background: var(--paper);
+  color: var(--sign-ink);
+  box-shadow: 0 4px 0 rgba(20, 20, 20, 0.22);
+}
+.brand {
+  font-size: 21px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+header nav {
+  display: flex;
+  gap: 20px;
+}
+header nav :is(a, button) {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+header nav :is(a, button):hover {
+  text-decoration: underline;
+  text-decoration-color: var(--bus);
+  text-decoration-thickness: 4px;
+}
+header :focus-visible {
+  outline-color: var(--sign-ink);
+}
+
+/* ---------- the sheets ---------- */
+main {
+  position: relative;
+  width: calc(var(--panel-w) + var(--edge-w));
+}
+/* Taller than the window: the collage stays put for a while before its sheet moves on. */
+.stop {
+  position: relative;
+  min-height: 145svh;
+  color: var(--ink);
+}
+#contact {
+  min-height: 100svh;
+}
+.sheet {
+  position: absolute;
+  z-index: var(--z);
+  inset: 0;
+  background: var(--card);
+}
+.cut {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+  pointer-events: none;
+}
+.cut-face {
+  fill: var(--card);
+}
+.cut-core {
+  fill: color-mix(in srgb, var(--card) 45%, #fffaf0);
+  filter: drop-shadow(0 6px 5px rgba(20, 15, 5, 0.38));
+}
+.collage {
+  position: sticky;
+  z-index: 35;
+  top: min(0px, var(--over, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(16px, 2.6vh, 28px);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px calc(var(--edge-w) + 2px) 32px var(--gutter);
+}
+.collage :focus-visible {
+  outline-color: var(--ink);
+}
+.adrift p,
+.hint {
+  font-family: var(--read);
+  font-size: 19px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* ---------- the papers: thrown from the island (fly.ts), glued a little crooked ---------- */
+.piece {
+  transform: rotate(var(--tilt, 0deg));
+}
+/* Shadows: a filter only for the odd shapes. Around a rotated picture Chrome drops the text next to it. */
+.cutout:not([class*='cut-']),
+.board,
+.photo img {
+  box-shadow:
+    0 2px 1px rgba(20, 15, 5, 0.2),
+    0 8px 14px -2px rgba(20, 15, 5, 0.26);
+}
+.strip,
+.piece:has(> [class*='cut-']) {
+  filter: drop-shadow(0 2px 1px rgba(20, 15, 5, 0.22)) drop-shadow(0 7px 7px rgba(20, 15, 5, 0.2));
+}
+.flying .piece {
+  will-change: transform;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js .collage .piece:not(.on) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.cutout {
+  --pad: clamp(13px, 1.9vh, 20px);
+  display: block;
+  padding: var(--pad) calc(var(--pad) + 4px);
+  background: var(--tone, var(--paper));
+  color: var(--tone-ink, var(--sign-ink));
+}
+.tone-yellow {
+  --tone: #ffc52e;
+}
+.tone-sky {
+  --tone: #cfe6ea;
+}
+.tone-red {
+  --tone: #b5301c;
+  --tone-ink: #fff;
+}
+.tone-blue {
+  --tone: #1d5a8c;
+  --tone-ink: #fff;
+}
+.tone-green {
+  --tone: #1f6a4d;
+  --tone-ink: #fff;
+}
+.big {
+  display: block;
+  font-size: clamp(38px, min(3.9vw, 7.4vh), 66px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.cutout h3 {
+  font-size: clamp(20px, 1.65vw, 26px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+  text-wrap: balance;
+}
+.cutout p,
+p.cutout {
+  font-family: var(--read);
+  font-size: clamp(16.5px, 1.25vw, 19px);
+  font-weight: 460;
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+.cutout :is(.big, h3) + p {
+  margin-top: 7px;
+}
+
+.scraps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 18px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.wide .big + p {
+  font-size: clamp(18px, 1.45vw, 22px);
+}
+.scraps > .piece:nth-child(2) {
+  margin-top: 12px;
+}
+.scraps > .wide {
+  margin-top: 0 !important;
+}
+
+/* scissors, not quite straight */
+.cut-note {
+  clip-path: polygon(
+    0 5px,
+    32% 1px,
+    71% 6px,
+    100% 0,
+    calc(100% - 5px) 46%,
+    100% calc(100% - 4px),
+    58% 100%,
+    24% calc(100% - 5px),
+    4px 100%,
+    2px 52%
+  );
+}
+.wide .cut-note:has(.big) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+}
+.wide .cut-note .big + p {
+  margin-top: 0;
+}
+/* perforated on all sides */
+.cut-stamp {
+  --r: 5px;
+  padding: calc(var(--pad) + 5px);
+  outline: 2px solid color-mix(in srgb, currentColor 45%, transparent);
+  outline-offset: -13px;
+  mask:
+    linear-gradient(#000 0 0) 50% / calc(100% - var(--r) * 2) calc(100% - var(--r) * 2) no-repeat,
+    radial-gradient(circle, #0000 calc(var(--r) - 0.6px), #000 var(--r)) calc(var(--r) * -1.5)
+      calc(var(--r) * -1.5) / calc(var(--r) * 3) calc(var(--r) * 3) round;
+}
+.cut-stamp .big {
+  padding-top: 5px;
+}
+/* a bite out of each side, and the stub line */
+.cut-ticket {
+  position: relative;
+  padding-right: 62px;
+  mask:
+    radial-gradient(circle 10px at 0 50%, #0000 9.5px, #000 10px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 10px at 100% 50%, #0000 9.5px, #000 10px) 100% 0 / 51% 100% no-repeat;
+  padding-left: 26px;
+}
+.cut-ticket::after {
+  content: '';
+  position: absolute;
+  inset: 9px 40px 9px auto;
+  border-right: 3px dotted color-mix(in srgb, currentColor 55%, transparent);
+}
+/* luggage tag: clipped corners and a hole */
+.cut-tag {
+  padding-top: 38px;
+  clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%, 0 24px);
+  mask: radial-gradient(circle 8px at 50% 20px, #0000 7.5px, #000 8px);
+}
+/* marked in red pen on ruled paper */
+.cut-graded {
+  background: repeating-linear-gradient(#0000 0 21px, #bcd5de 21px 22px) 0 4px var(--paper);
+}
+.cut-graded .big {
+  width: max-content;
+  margin: 0 0 6px -8px;
+  padding: 0.16em 0.32em 0.18em;
+  border: 4px solid #c22f1b;
+  border-radius: 52% 48% 46% 54% / 58% 46% 54% 42%;
+  color: #c22f1b;
+  font-size: clamp(30px, min(2.7vw, 5vh), 44px);
+  transform: rotate(-4deg);
+}
+/* torn off the roll */
+.cut-bill {
+  padding-bottom: 28px;
+  mask:
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 9px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, #0000 0) 0 100% / 18px 9.5px repeat-x;
+}
+.cut-bill ul {
+  margin-top: 9px;
+  list-style: none;
+}
+.cut-bill li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 2px dotted rgba(29, 48, 56, 0.4);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.cut-bill li::after {
+  content: '✓';
+  color: #1f6a4d;
+  font-weight: 800;
+}
+
+/* ---------- the company sign: the same board as on the island ---------- */
+.company {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.company h2 {
+  position: relative;
+  max-width: 100%;
+}
+/* its two posts */
+.company h2::before,
+.company h2::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  bottom: -30px;
+  left: 15%;
+  width: 13px;
+  background: #a87848;
+}
+.company h2::after {
+  right: 15%;
+  left: auto;
+}
+.board {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 26px 11px 13px;
+  border: 6px solid var(--paper);
+  background: #fff;
+  color: var(--sign-ink);
+  font-size: clamp(42px, min(4.6vw, 8.4vh), 78px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.board.long {
+  font-size: clamp(30px, min(3vw, 6vh), 50px);
+}
+.board.long > span {
+  width: min-content;
+}
+.board.night {
+  background: #1c1c1c;
+  color: #fff;
+}
+.board img {
+  flex: none;
+  width: 1.35em;
+  height: 1.35em;
+  object-fit: contain;
+}
+.board.long img {
+  width: 1.8em;
+  height: 1.8em;
+}
+.who {
+  position: relative;
+  max-width: 96%;
+  margin: 12px 0 0 22px;
+}
+.who .cutout {
+  padding: 9px 17px 11px;
+  background: #ffc52e;
+  font-family: var(--sign);
+  font-size: 16.5px;
+  line-height: 1.32;
+}
+.who :is(span, strong) {
+  display: block;
+}
+.who strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+.topic {
+  margin-bottom: -6px;
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.topic.lone {
+  margin-bottom: 0;
+  font-size: clamp(36px, min(4.1vw, 8vh), 64px);
+}
+
+/* ---------- numbers printed on strips of paper, cut to scale ---------- */
+.figures.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 26px;
+}
+.figures dt {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: clamp(44px, min(4.2vw, 7vh), 64px);
+  color: var(--on);
+}
+.strip + .strip {
+  margin-top: 6px;
+}
+.strip::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--v);
+  background: var(--hi);
+  clip-path: polygon(0 4%, 100% 0, calc(100% - 4px) 28%, 100% 55%, calc(100% - 6px) 100%, 3px 97%);
+}
+.strip-from {
+  color: var(--ink);
+}
+.strip-from::before {
+  background: color-mix(in srgb, var(--ink) 24%, var(--card));
+}
+.strip b {
+  position: relative;
+  padding-left: 14px;
+  font-size: clamp(32px, min(3.3vw, 5.4vh), 50px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.strip-from b {
+  font-weight: 500;
+}
+/* Too short to print on: the number goes beside the strip. */
+.strip.short b {
+  margin-left: var(--v);
+  padding-left: 11px;
+}
+.strip.short:not(.strip-from) b {
+  color: var(--hi);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ---------- first and last sheet ---------- */
+h1 {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  font-size: clamp(34px, min(3.5vw, 6.4vh), 54px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.014em;
+}
+h1 .piece {
+  display: block;
+}
+h1 .cutout {
+  padding: 0.22em 0.42em 0.3em;
+  text-wrap: balance;
+}
+.photo {
+  align-self: flex-start;
+}
+.photo img {
+  display: block;
+  width: clamp(104px, 17vh, 150px);
+  height: auto;
+  aspect-ratio: 6 / 7;
+  border: 6px solid var(--paper);
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.collage .links {
+  gap: 12px 14px;
+  margin-top: 0;
+}
+.links .cutout {
+  padding: 10px 17px 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.links .cutout:hover {
+  background: #ffc52e;
+}
+.email {
+  align-self: flex-start;
+  font-size: clamp(18px, 1.15vw + 13px, 34px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.paper {
+  text-decoration: none;
+}
+.paper .cutout {
+  padding: 9px 9px 13px;
+}
+.paper:not(:has(img)) .cutout {
+  padding: var(--pad) calc(var(--pad) + 4px);
+}
+.paper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 24vh;
+  margin-bottom: 10px;
+  object-fit: cover;
+  object-position: top;
+}
+.paper strong {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.28;
+  text-decoration: underline;
+  text-decoration-color: #b5301c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.paper span span {
+  display: block;
+  margin-top: 4px;
+  font-size: 16px;
+}
+code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+}
+footer {
+  display: grid;
+  gap: 2px;
+  margin-top: 28px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--card));
+  font-size: 15px;
+}
+/* the 404: no sheet, just the sea */
+.adrift {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-height: 100svh;
+  padding: 122px var(--gutter) 84px;
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  header {
+    gap: 14px;
+  }
+  header nav {
+    gap: 13px;
+  }
+  header nav :is(a, button) {
+    font-size: 16px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+}
+
+/* ---------- phones and small tablets: the map on top, the text under it ---------- */
+@media (max-width: 900px) {
+  :root {
+    --panel-w: 100vw;
+    --edge-w: 20px;
+    --gutter: 20px;
+    --map-h: 42svh;
+  }
+  body {
+    background: var(--panel);
+  }
+  header {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 8px 20px 9px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  header nav {
+    gap: clamp(9px, 3.4vw, 16px);
+  }
+  header nav :is(a, button) {
+    font-size: 15px;
+  }
+  .map {
+    inset: 50px 0 auto;
+    height: calc(var(--map-h) - 50px);
+  }
+  .map-still {
+    padding: 0;
+  }
+  .labels span {
+    padding: 3px 7px 4px;
+    font-size: 13px;
+  }
+  .sea,
+  .edge {
+    inset: 0 0 auto;
+    height: calc(var(--map-h) + 4px);
+    clip-path: var(--clip-lying);
+  }
+  .edge-upright {
+    display: none;
+  }
+  .edge-lying {
+    display: block;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+  }
+  .edge {
+    top: calc(var(--map-h) - 66px);
+    width: auto;
+    height: 70px;
+  }
+  .edge .shade {
+    transform: translate(0, -2px);
+  }
+  .edge .core {
+    stroke-width: 6px;
+  }
+  /* The sheets slide away under the map; papers cross over it only while they fly. */
+  main {
+    width: 100%;
+    padding-top: calc(var(--map-h) - 26px);
+  }
+  .stop {
+    min-height: calc(100svh - var(--map-h) + 45svh);
+    scroll-margin-top: calc(var(--map-h) - 30px);
+  }
+  #contact {
+    min-height: calc(100svh - var(--map-h) + 26px);
+  }
+  .collage {
+    z-index: 25;
+    top: min(var(--map-h) - 26px, var(--over, 0px));
+    gap: 18px;
+    min-height: calc(100svh - var(--map-h) + 26px);
+    padding: 48px 20px 34px;
+  }
+  .collage.flying {
+    z-index: 35;
+  }
+  .scraps {
+    gap: 12px;
+  }
+  .adrift p,
+  .hint {
+    font-size: 18px;
+  }
+  h1 {
+    font-size: 31px;
+  }
+  .photo img {
+    width: 88px;
+    border-width: 4px;
+  }
+  .company h2::before,
+  .company h2::after {
+    width: 9px;
+  }
+  .board {
+    border-width: 4px;
+  }
+  .cutout {
+    --pad: 13px;
+  }
+  .big {
+    font-size: clamp(24px, 8.2vw, 52px);
+  }
+  .cut-ticket {
+    padding: 13px 44px 14px 20px;
+  }
+  .cut-ticket::after {
+    right: 28px;
+  }
+}
+@media (max-width: 350px) {
+  header {
+    gap: 8px;
+    padding-inline: 14px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  header nav :is(a, button) {
+    font-size: 13.5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+  }
+}

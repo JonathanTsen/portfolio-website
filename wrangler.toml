@@ -1,0 +1,11 @@
+# Cloudflare Worker serving the static build (Workers Static Assets, no Worker script).
+# Production: https://portfolio-website.jonathantsen.workers.dev (must match `site` in astro.config.mjs).
+name = "portfolio-website"
+compatibility_date = "2026-11-03"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"

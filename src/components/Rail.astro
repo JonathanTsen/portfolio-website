@@ -1,0 +1,44 @@
+---
+const STAGES = ['lint', 'test', 'plan', 'apply', 'outputs'];
+---
+
+<aside class="rail" id="rail" aria-label="Terraform terminal">
+  <div class="chrome">
+    <div class="dots">
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+    <div class="title">jonathan@prod — ~/infra</div>
+    <span class="rail-timer" id="timer">
+      00:00.0
+    </span>
+    <button class="rail-btn" id="railSkip" type="button">
+      skip ⏭
+    </button>
+    <button class="rail-btn" id="railMin" type="button" aria-label="Minimize the terminal">
+      –
+    </button>
+  </div>
+
+  <div class="stages" id="stages">
+    {STAGES.map((s) => (
+      <div class="stage" data-s={s}>
+        <span class="ic" />
+        <span class="txt">{s}</span>
+      </div>
+    ))}
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <div class="term" id="term" aria-live="polite"></div>
+  <form class="prompt" id="promptForm" autocomplete="off">
+    <span class="p">❯</span>
+    <input
+      id="cmd"
+      placeholder="type a command, try `help`"
+      spellcheck="false"
+      aria-label="terminal command"
+    />
+  </form>
+</aside>

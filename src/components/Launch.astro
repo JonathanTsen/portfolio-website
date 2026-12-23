@@ -1,0 +1,31 @@
+---
+// The first screen: my name and one button. Pressing it deploys the rest of the page (see deploy.ts).
+// Hidden without JavaScript, so those visitors land on the deployed page.
+---
+
+<div class="launch" id="launch">
+  <div class="launch-top">
+    <span>~/infra</span>
+    <span>
+      <i></i>prod · not deployed
+    </span>
+  </div>
+  <div class="launch-center">
+    <div class="launch-name" id="launchName" aria-hidden="true">
+      {[...'JONATHAN TSEN'].map((c, i) => (
+        <span style={`--i:${i}`}>{c}</span>
+      ))}
+    </div>
+    <p class="launch-sub">senior ai engineer · portfolio</p>
+    <button class="launch-cta" id="applyBtn" type="button">
+      <span class="shine"></span>
+      <span class="launch-cta-cmd">
+        $ terraform apply<span class="cursor"></span>
+      </span>
+      <small>press to deploy me · the output is my resume</small>
+    </button>
+    <button class="launch-skip" id="skipBtn" type="button">
+      skip the deploy →
+    </button>
+  </div>
+</div>

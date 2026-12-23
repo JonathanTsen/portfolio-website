@@ -1,0 +1,26 @@
+---
+// The island. island.ts draws it here; the still picture is what shows without WebGL or JavaScript.
+import { Image } from 'astro:assets';
+import still from '../assets/island.webp';
+import { PLACES } from '../island/places';
+
+const href: Partial<Record<string, string>> = { permits: '#labrynth', lighthouse: '#contact' };
+---
+
+<div class="map" id="map">
+  <Image
+    class="map-still"
+    src={still}
+    alt="A plasticine island with a road running down it past a nuclear plant, a town, power lines, a city, a runway, a lake, mangroves, a factory and a lighthouse"
+    widths={[800, 1600]}
+    sizes="(max-width: 900px) 100vw, 60vw"
+    loading="eager"
+  />
+  <nav class="labels needs-js" aria-label="Places on the island">
+    {PLACES.filter((p) => p.label).map((p) => (
+      <a href={href[p.id] ?? `#${p.id}`} data-label={p.id}>
+        <span>{p.label}</span>
+      </a>
+    ))}
+  </nav>
+</div>

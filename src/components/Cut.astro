@@ -1,0 +1,16 @@
+---
+// The bottom of a sheet: its cut edge, lying on the sheet below.
+import { wave } from './wave';
+
+const { seed } = Astro.props as { seed: number };
+const line = wave(seed, 5, 48)
+  .map((p) => `${(p.t * 1000).toFixed(1)},${(18 + p.d).toFixed(1)}`)
+  .reverse()
+  .join(' L');
+const d = `M0,-4 L1000,-4 L${line}Z`;
+---
+
+<svg class="cut" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
+  <path class="cut-core" d={d} transform="translate(0 5)"></path>
+  <path class="cut-face" d={d}></path>
+</svg>

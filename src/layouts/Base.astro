@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/national-park';
+import '@fontsource-variable/source-serif-4/opsz.css';
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import '../styles/deploy.css';
+import { PROFILE, personJsonLd } from '../data/resume';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Keep the page out of search results (and skip the canonical link), e.g. the 404. */
+  noindex?: boolean;
+  /** Start on the launch screen (see deploy.ts). */
+  deploy?: boolean;
+}
+const {
+  title = 'Jonathan Tsen | Senior AI Engineer',
+  description = 'Senior AI engineer at Labrynth. I build agents, retrieval and AWS infrastructure for nuclear licensing and building permit review.',
+  noindex = false,
+  deploy = false,
+} = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('og.jpg', site).href;
+const ogImageAlt = `${PROFILE.name}, ${PROFILE.title}, beside a plasticine island with every place on the career so far.`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={deploy ? '#07080a' : '#0f4a5e'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={PROFILE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd(site))} />
+    {deploy && <script is:inline src="/boot.js" />}
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div class="wrap">
+      <slot />
+    </div>
+  </body>
+</html>
