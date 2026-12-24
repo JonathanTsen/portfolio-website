@@ -1,8 +1,9 @@
 # Response headers for Cloudflare Workers Static Assets (parsed at deploy, never served).
-# script-src stays 'self' because astro.config.mjs disables script inlining. style-src needs
-# 'unsafe-inline' for the style="" attributes in the markup; the site renders no user content.
+# script-src allows no inline script because astro.config.mjs disables script inlining; the only
+# outside hosts are the two analytics tools (Cloudflare Web Analytics, Microsoft Clarity) in Base.astro.
+# style-src needs 'unsafe-inline' for the style="" attributes in the markup; the site renders no user content.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

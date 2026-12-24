@@ -59,6 +59,19 @@ const ogImageAlt = `${PROFILE.name}, ${PROFILE.title}, beside a plasticine islan
 
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd(site))} />
     {deploy && <script is:inline src="/boot.js" />}
+    {import.meta.env.PROD && (
+      <>
+        {/* Visit counts: Cloudflare Web Analytics, no cookies. */}
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "cbc61c6768a44d67bf2fb59b6431f088"}'
+        />
+        {/* Session recordings and heatmaps: Microsoft Clarity. */}
+        <script is:inline async src="/clarity.js" />
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">
