@@ -1,6 +1,6 @@
 // The only code that runs on the server: POST /api/757 keeps what people write on the /757 page in a D1
 // database. Everything else is a static file, served without calling this Worker (run_worker_first).
-import { AREAS, CONSENT_VERSION, GOALS, isEmail, isFullName } from '../src/data/comunidade';
+import { AREAS, CONSENT_VERSION, GOALS, isEmail, isFullName, NO_CONSENT } from '../src/data/comunidade';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -47,7 +47,8 @@ async function signUp(request: Request, env: Env): Promise<Response> {
   if (!isEmail(email)) return reply(422, 'email');
   if (!goals.length) return reply(422, 'goals');
   if (!area) return reply(422, 'area');
-  if (body.consent !== true) return reply(422, 'consent');
+  // Optional: only the people who said yes may get e-mails.
+  const consent = body.consent === true ? CONSENT_VERSION : NO_CONSENT;
 
   try {
     await env.DB.prepare(
@@ -55,7 +56,7 @@ async function signUp(request: Request, env: Env): Promise<Response> {
        ON CONFLICT (email) DO UPDATE SET nome = ?2, busca = ?3, area = ?4, consentimento = ?5,
          atualizado_em = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')`,
     )
-      .bind(email, name, goals.join(', '), area, CONSENT_VERSION)
+      .bind(email, name, goals.join(', '), area, consent)
       .run();
   } catch (error) {
     // No personal data in the logs.

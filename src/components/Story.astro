@@ -3,10 +3,13 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import photo from '../assets/jonathan.jpg';
 import poster from '../assets/writing/sc21-one-fish-two-fish.jpeg';
+import { COMUNIDADE } from '../data/comunidade';
 import { EXPERIENCE, PROFILE } from '../data/resume';
 import { LAST, SEA, STOPS, type Card } from '../data/stops';
 import Cut from './Cut.astro';
 
+// The way into Comunidade 757 opens together with the post on X.
+const invited = Boolean(COMUNIDADE.postId);
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/companies/*.png', { eager: true });
 const logo = (key: string) => files[`../assets/companies/${key}.png`]!.default;
 // Each sheet lies on the one after it.
@@ -63,11 +66,13 @@ const tilt = (n: number) => `--tilt: ${TILT[((n % 8) + 8) % 8]}deg`;
           GitHub
         </a>
       </li>
-      <li class="piece" style="--tilt: 1.2deg">
-        <a class="cutout tone-yellow" href="/757/" lang="pt-BR">
-          Comunidade 757
-        </a>
-      </li>
+      {invited && (
+        <li class="piece" style="--tilt: 1.2deg">
+          <a class="cutout tone-yellow" href="/757/" lang="pt-BR">
+            Comunidade 757
+          </a>
+        </li>
+      )}
     </ul>
     <p class="hint">This island is my career so far. Scroll and the bus drives down it, to my first job.</p>
   </div>
@@ -163,7 +168,7 @@ const tilt = (n: number) => `--tilt: ${TILT[((n % 8) + 8) % 8]}deg`;
                 </span>
               </a>
             )}
-            {s.invite && (
+            {invited && s.invite && (
               <a class="piece wide invite" style="--tilt: -0.8deg" href="/757/">
                 <span class="cutout">
                   <strong class="big">757</strong>
