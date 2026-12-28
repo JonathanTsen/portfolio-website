@@ -1,3 +1,14 @@
 allowBuilds:
   esbuild: true
   workerd: true
+# svgo (through astro) and satori still ask for versions with known vulnerabilities. Drop these when they move on.
+overrides:
+  'domutils@<4.1.0': ^4.1.0
+  'css-what@<8.1.0': ^8.1.0
+  'fflate@<0.7.5': ~0.7.5
+
+# astro2tsx (through @astrojs/check) needs a runtime that matches its @emnapi/core 1.11.3, but does not declare it.
+packageExtensions:
+  '@astrojs/astro2tsx@0.1.3':
+    dependencies:
+      '@emnapi/runtime': 1.11.3
