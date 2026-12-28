@@ -945,3 +945,29 @@ footer {
     transition-duration: 0.001s !important;
   }
 }
+
+/* ---------- the ticket to Comunidade 757, in the colours of that page ---------- */
+.invite {
+  text-decoration: none;
+}
+.invite .cutout {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 22px;
+  background: #ffc81e;
+  color: #0d1634;
+}
+.invite .big {
+  font-size: 58px;
+  line-height: 1;
+}
+.invite b,
+.invite [lang] {
+  display: block;
+}
+.invite [lang] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}

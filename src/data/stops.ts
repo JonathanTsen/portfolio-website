@@ -43,6 +43,8 @@ interface Stop {
   figures?: Figure[];
   scraps?: Scrap[];
   paper?: Publication;
+  /** The ticket to Comunidade 757, the page in Portuguese for people who want to go the same way. */
+  invite?: boolean;
 }
 const paper = (id: Publication['id']) => PUBLICATIONS.find((p) => p.id === id)!;
 
@@ -226,6 +228,7 @@ export const STOPS: Stop[] = [
       },
     ],
     paper: paper('sc21'),
+    invite: true,
   },
   {
     id: 'fiu',
