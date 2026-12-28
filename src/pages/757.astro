@@ -1,0 +1,514 @@
+---
+import '@fontsource-variable/archivo';
+import { AREAS, COMUNIDADE, GOALS } from '../data/comunidade';
+import { PROFILE } from '../data/resume';
+
+const title = 'Comunidade 757 | Oportunidades na Gringa';
+const description =
+  'A skill de IA que acha o professor e escreve o e-mail por você, e toda semana uma oportunidade no exterior. De graça.';
+const image = new URL('757.jpg', Astro.site!).href;
+const url = new URL('757/', Astro.site!).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0b1533" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Jonathan em Chicago, com o convite da Comunidade 757." />
+    <meta name="twitter:card" content="summary_large_image" />
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "cbc61c6768a44d67bf2fb59b6431f088"}'
+      />
+    )}
+  </head>
+  <body>
+    <main>
+      <div class="tag">
+        <p class="bar">
+          <span>BRASIL</span>
+          <svg viewBox="-50 -50 100 100" aria-hidden="true">
+            <path d="M50 0 40 6 14 7-12 50h-8L-6 7-34 5.5-44 18h-6L-45 0l-5-18h6l10 12.5L-6-7l-14-43h8L14-7l26 1z"></path>
+          </svg>
+          <span>MUNDO</span>
+          <span class="flight">757</span>
+        </p>
+
+        <section id="gate">
+          <h1>Falta pouco pra você entrar</h1>
+          <p>
+            A entrada na Comunidade 757 é o link do meu post. Assim eu sei que você veio de lá, e você me
+            ajuda a chegar em mais gente que sonha em pesquisar fora.
+          </p>
+          <ol class="steps">
+            <li>Volta no post do vídeo, no X.</li>
+            <li>
+              Toca em <b>compartilhar</b> e depois em <b>Copiar link</b>.
+            </li>
+            <li>Cola o link aqui embaixo.</li>
+          </ol>
+          <form id="form" novalidate>
+            <label for="link">Link do post</label>
+            <div class="row">
+              <input
+                id="link"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="https://x.com/TsenJonathan/status/..."
+                aria-describedby="message"
+              />
+              <button type="submit">Entrar</button>
+            </div>
+            <p id="message" role="alert"></p>
+          </form>
+          <p class="help">
+            Não achou o post? <a href={`https://x.com/${COMUNIDADE.handle}`}>Ele está no meu perfil</a>.
+          </p>
+          <noscript>Pra conferir o link, esta página precisa de JavaScript ligado.</noscript>
+        </section>
+
+        <section id="about" hidden>
+          <h1 id="hello" tabindex="-1">
+            Pra eu te mandar o que combina com você
+          </h1>
+          <p>Leva uns 20 segundos. Depois disso, o grupo abre.</p>
+          <form id="signup" novalidate>
+            <div class="field">
+              <label for="name">Nome completo</label>
+              <input
+                id="name"
+                type="text"
+                autocomplete="name"
+                autocapitalize="words"
+                maxlength="120"
+                aria-describedby="name-error"
+              />
+              <p class="error" id="name-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input
+                id="email"
+                type="email"
+                inputmode="email"
+                autocomplete="email"
+                spellcheck="false"
+                maxlength="254"
+                placeholder="voce@email.com"
+                aria-describedby="email-error"
+              />
+              <p class="error" id="email-error"></p>
+            </div>
+            <fieldset aria-describedby="goals-error">
+              <legend>
+                O que você busca? <span>Pode marcar mais de um.</span>
+              </legend>
+              <div class="chips">
+                {GOALS.map((goal) => (
+                  <label>
+                    <input type="checkbox" name="goals" value={goal} />
+                    <span>{goal}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="error" id="goals-error"></p>
+            </fieldset>
+            <fieldset aria-describedby="area-error">
+              <legend>Qual é a sua área?</legend>
+              <div class="chips">
+                {AREAS.map((area) => (
+                  <label>
+                    <input type="radio" name="area" value={area} />
+                    <span>{area}</span>
+                  </label>
+                ))}
+              </div>
+              <p class="error" id="area-error"></p>
+            </fieldset>
+            <div class="trap" aria-hidden="true">
+              <label for="site">Não preencha</label>
+              <input id="site" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="consent" aria-describedby="consent-error" />
+              <span>
+                Quero receber do Jonathan, por e-mail, oportunidades no exterior e novidades da comunidade.
+              </span>
+            </label>
+            <p class="error" id="consent-error"></p>
+            <button type="submit" id="send">
+              Salvar e entrar
+            </button>
+            <p class="error" id="signup-error" role="alert"></p>
+            <button type="button" id="skip" class="quiet">
+              Agora não, quero só entrar
+            </button>
+          </form>
+          <p class="privacy">
+            Só o Jonathan usa esses dados, e só pra isso. Eles ficam guardados no Cloudflare, que hospeda este
+            site, e não são vendidos nem passados pra ninguém. Pra ver, corrigir ou apagar os seus, ou parar
+            de receber, escreve pra{' '}
+            <a href={`mailto:${PROFILE.email}?subject=Comunidade%20757`}>{PROFILE.email}</a>.
+          </p>
+        </section>
+
+        <section id="inside" hidden>
+          <h1 id="welcome" tabindex="-1">
+            Boa, pode entrar!
+          </h1>
+          <h2>1. Entra no grupo</h2>
+          <p>Toda semana, eu divulgo uma oportunidade no exterior: estágio, bolsa, doutorado ou trabalho.</p>
+          <a class="button" id="whatsapp" href="#">
+            Entrar na Comunidade 757
+          </a>
+          <h2>2. Instala a skill</h2>
+          <p>
+            Abre o Claude Code ou o Codex e cola isto. A skill é de graça; o Claude Code e o Codex têm os
+            planos deles.
+          </p>
+          <div class="prompt">
+            <code id="prompt">Instala essa skill pra mim: {COMUNIDADE.skill}</code>
+            <button type="button" id="copy">
+              Copiar
+            </button>
+          </div>
+          <h2>3. Diz o que você quer</h2>
+          <p>
+            Numa conversa nova, escreve do seu jeito: "Quero um summer job. Faço biologia, 3º ano. Quero
+            Canadá ou Portugal." Ela pergunta o que faltar, e nada é enviado sem você aprovar.
+          </p>
+        </section>
+        <div class="code" aria-hidden="true"></div>
+      </div>
+      <p class="foot">
+        Feito por <a href="/">Jonathan Tsen</a>, que mandou 757 e-mails na mão até ouvir um sim.
+      </p>
+    </main>
+    <script>
+      import '../scripts/comunidade';
+    </script>
+  </body>
+</html>
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+  }
+  html {
+    background: #0b1533;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: clamp(16px, 4vw, 48px) 16px;
+    color: #0d1634;
+    font:
+      450 18px/1.5 'Archivo Variable',
+      system-ui,
+      sans-serif;
+  }
+  main {
+    width: min(100%, 640px);
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .tag {
+    background: #ffc81e;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px #0006;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px clamp(20px, 5vw, 36px);
+    background: #060d22;
+    color: #ffc81e;
+    font-weight: 750;
+    font-size: 20px;
+  }
+  .bar svg {
+    width: 26px;
+    fill: currentColor;
+  }
+  .flight {
+    margin-left: auto;
+  }
+  section {
+    padding: clamp(24px, 5vw, 36px) clamp(20px, 5vw, 36px) 28px;
+  }
+  h1 {
+    font-size: clamp(32px, 7.4vw, 46px);
+    line-height: 1.05;
+    font-weight: 820;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+    text-wrap: balance;
+    outline: none;
+  }
+  h2 {
+    font-size: 21px;
+    font-weight: 780;
+    margin: 28px 0 4px;
+  }
+  .steps {
+    margin: 20px 0 24px;
+    padding-left: 1.3em;
+  }
+  .steps li {
+    padding: 4px 0 4px 4px;
+  }
+  .steps li::marker {
+    font-weight: 800;
+  }
+  label {
+    display: block;
+    font-weight: 720;
+    margin-bottom: 6px;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 2px solid #0d1634;
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+  }
+  input::placeholder {
+    color: #5d6580;
+  }
+  input[aria-invalid] {
+    border-color: #b3141d;
+  }
+  button,
+  .button {
+    display: inline-block;
+    padding: 14px 24px;
+    border: 0;
+    border-radius: 12px;
+    background: #0d1634;
+    color: #fff;
+    font: inherit;
+    font-weight: 740;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  button:hover,
+  .button:hover {
+    background: #223066;
+  }
+  .button {
+    display: block;
+    margin-top: 14px;
+    padding: 18px 24px;
+    font-size: 20px;
+  }
+  :focus-visible {
+    outline: 3px solid #2456d6;
+    outline-offset: 3px;
+  }
+  #message {
+    min-height: 1.5em;
+    margin-top: 8px;
+    color: #8f0d15;
+    font-weight: 650;
+  }
+  .help {
+    font-size: 16px;
+  }
+  a {
+    color: inherit;
+  }
+  .prompt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding: 12px 12px 12px 16px;
+    border-radius: 12px;
+    background: #fff;
+  }
+  .prompt code {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font:
+      500 15px/1.45 ui-monospace,
+      Menlo,
+      monospace;
+  }
+  .field {
+    margin-top: 18px;
+  }
+  .field input {
+    width: 100%;
+  }
+  fieldset {
+    margin-top: 22px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  legend {
+    padding: 0;
+    font-weight: 720;
+    margin-bottom: 8px;
+  }
+  legend span {
+    font-weight: 450;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chips label {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+  }
+  .chips input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chips span {
+    display: block;
+    padding: 10px 16px;
+    border: 2px solid #0d1634;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 17px;
+  }
+  .chips input:hover + span {
+    background: #ffdc6b;
+  }
+  .chips input:checked + span {
+    background: #0d1634;
+    color: #fff;
+  }
+  .chips input:focus-visible + span {
+    outline: 3px solid #2456d6;
+    outline-offset: 3px;
+  }
+  .consent {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 24px;
+    font-weight: 500;
+    font-size: 17px;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .consent input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: #0d1634;
+  }
+  .error {
+    margin-top: 6px;
+    color: #8f0d15;
+    font-weight: 650;
+    font-size: 16px;
+  }
+  .error:empty {
+    display: none;
+  }
+  #send,
+  .quiet {
+    display: block;
+    width: 100%;
+  }
+  #send {
+    margin-top: 20px;
+    padding: 18px 24px;
+    font-size: 20px;
+  }
+  #send:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+  .quiet,
+  .quiet:hover {
+    margin-top: 6px;
+    background: none;
+    color: inherit;
+    font-weight: 600;
+    font-size: 17px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .privacy {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+  .code {
+    height: 40px;
+    margin: 0 clamp(20px, 5vw, 36px) 28px;
+    background: repeating-linear-gradient(
+      90deg,
+      #0d1634 0 3px,
+      #0000 3px 6px,
+      #0d1634 6px 7px,
+      #0000 7px 11px,
+      #0d1634 11px 16px,
+      #0000 16px 18px,
+      #0d1634 18px 20px,
+      #0000 20px 25px
+    );
+  }
+  .foot {
+    margin-top: 20px;
+    color: #c3cbe4;
+    font-size: 15px;
+    text-align: center;
+  }
+  @media (max-width: 480px) {
+    .row,
+    .prompt {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>
