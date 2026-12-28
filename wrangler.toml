@@ -1,11 +1,27 @@
-# Cloudflare Worker serving the static build (Workers Static Assets, no Worker script).
+# Cloudflare Worker serving the static build (Workers Static Assets). The script in worker/ only answers /api/*.
 # Production: https://portfolio-website.jonathantsen.workers.dev (must match `site` in astro.config.mjs).
 name = "portfolio-website"
+main = "worker/index.ts"
 compatibility_date = "2026-11-03"
 workers_dev = true
 preview_urls = false
 
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
 directory = "./dist"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
+
+# Who signed up on /757. After a change in migrations/: pnpm wrangler d1 migrations apply comunidade-757 --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "comunidade-757"
+database_id = "2ce1600c-c192-4120-8863-932cfc327b23"
+migrations_dir = "migrations"
+
+# Sign-ups a minute from one address. Generous: mobile carriers put many people behind the same one.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "757"
+simple = { limit = 30, period = 60 }
