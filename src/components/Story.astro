@@ -63,6 +63,11 @@ const tilt = (n: number) => `--tilt: ${TILT[((n % 8) + 8) % 8]}deg`;
           GitHub
         </a>
       </li>
+      <li class="piece" style="--tilt: 1.2deg">
+        <a class="cutout tone-yellow" href="/757/" lang="pt-BR">
+          Comunidade 757
+        </a>
+      </li>
     </ul>
     <p class="hint">This island is my career so far. Scroll and the bus drives down it, to my first job.</p>
   </div>
@@ -154,6 +159,17 @@ const tilt = (n: number) => `--tilt: ${TILT[((n % 8) + 8) % 8]}deg`;
                   <span>
                     {s.paper.kind === 'poster' ? 'Poster' : 'Paper'}, {s.paper.venue.split(' · ')[0]},{' '}
                     {s.paper.date}
+                  </span>
+                </span>
+              </a>
+            )}
+            {s.invite && (
+              <a class="piece wide invite" style="--tilt: -0.8deg" href="/757/">
+                <span class="cutout">
+                  <strong class="big">757</strong>
+                  <span>
+                    <b>emails, by hand, got me here.</b>
+                    <span lang="pt-BR">Quer pesquisar fora também? Entra na Comunidade 757.</span>
                   </span>
                 </span>
               </a>
