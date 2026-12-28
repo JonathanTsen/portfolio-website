@@ -52,21 +52,16 @@ const url = new URL('757/', Astro.site!).href;
         </p>
 
         <section id="gate">
-          <h1>Falta pouco pra você entrar</h1>
-          <p>
-            A entrada na Comunidade 757 é o link do meu post. Assim eu sei que você veio de lá, e você me
-            ajuda a chegar em mais gente que sonha em pesquisar fora.
-          </p>
-          <ol class="steps">
-            <li>Volta no post do vídeo, no X.</li>
-            <li>
-              Toca em <b>compartilhar</b> e depois em <b>Copiar link</b>.
-            </li>
-            <li>Cola o link aqui embaixo.</li>
-          </ol>
-          <form id="form" novalidate>
-            <label for="link">Link do post</label>
-            <div class="row">
+          <h1>Entra na Comunidade 757</h1>
+          <p>Leva menos de um minuto. No fim, o grupo e a skill abrem aqui mesmo.</p>
+          <noscript>Esta página precisa de JavaScript ligado.</noscript>
+          <form id="signup" novalidate>
+            <div class="field">
+              <label for="link">Link do post do vídeo</label>
+              <p class="help" id="link-help">
+                No X, toca em <b>compartilhar</b> e depois em <b>Copiar link</b>. Não achou o post?{' '}
+                <a href={`https://x.com/${COMUNIDADE.handle}`}>Ele está no meu perfil</a>.
+              </p>
               <input
                 id="link"
                 type="url"
@@ -74,24 +69,10 @@ const url = new URL('757/', Astro.site!).href;
                 autocomplete="off"
                 spellcheck="false"
                 placeholder="https://x.com/TsenJonathan/status/..."
-                aria-describedby="message"
+                aria-describedby="link-help link-error"
               />
-              <button type="submit">Entrar</button>
+              <p class="error" id="link-error"></p>
             </div>
-            <p id="message" role="alert"></p>
-          </form>
-          <p class="help">
-            Não achou o post? <a href={`https://x.com/${COMUNIDADE.handle}`}>Ele está no meu perfil</a>.
-          </p>
-          <noscript>Pra conferir o link, esta página precisa de JavaScript ligado.</noscript>
-        </section>
-
-        <section id="about" hidden>
-          <h1 id="hello" tabindex="-1">
-            Pra eu te mandar o que combina com você
-          </h1>
-          <p>Leva uns 20 segundos. Depois disso, o grupo abre.</p>
-          <form id="signup" novalidate>
             <div class="field">
               <label for="name">Nome completo</label>
               <input
@@ -149,24 +130,21 @@ const url = new URL('757/', Astro.site!).href;
               <input id="site" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <label class="consent">
-              <input type="checkbox" id="consent" aria-describedby="consent-error" />
+              <input type="checkbox" id="consent" />
               <span>
-                Quero receber do Jonathan, por e-mail, oportunidades no exterior e novidades da comunidade.
+                Quero receber do Jonathan, por e-mail, oportunidades no exterior e novidades da comunidade
+                (opcional).
               </span>
             </label>
-            <p class="error" id="consent-error"></p>
             <button type="submit" id="send">
               Salvar e entrar
             </button>
             <p class="error" id="signup-error" role="alert"></p>
-            <button type="button" id="skip" class="quiet">
-              Agora não, quero só entrar
-            </button>
           </form>
           <p class="privacy">
-            Só o Jonathan usa esses dados, e só pra isso. Eles ficam guardados no Cloudflare, que hospeda este
-            site, e não são vendidos nem passados pra ninguém. Pra ver, corrigir ou apagar os seus, ou parar
-            de receber, escreve pra{' '}
+            Só o Jonathan usa esses dados: pra escolher o que divulgar no grupo e, se você marcou acima, pra
+            te escrever. Eles ficam guardados no Cloudflare, que hospeda este site, e não são vendidos nem
+            passados pra ninguém. Pra ver, corrigir ou apagar os seus, ou parar de receber, escreve pra{' '}
             <a href={`mailto:${PROFILE.email}?subject=Comunidade%20757`}>{PROFILE.email}</a>.
           </p>
         </section>
@@ -275,24 +253,10 @@ const url = new URL('757/', Astro.site!).href;
     font-weight: 780;
     margin: 28px 0 4px;
   }
-  .steps {
-    margin: 20px 0 24px;
-    padding-left: 1.3em;
-  }
-  .steps li {
-    padding: 4px 0 4px 4px;
-  }
-  .steps li::marker {
-    font-weight: 800;
-  }
   label {
     display: block;
     font-weight: 720;
     margin-bottom: 6px;
-  }
-  .row {
-    display: flex;
-    gap: 10px;
   }
   input {
     flex: 1;
@@ -338,14 +302,10 @@ const url = new URL('757/', Astro.site!).href;
     outline: 3px solid #2456d6;
     outline-offset: 3px;
   }
-  #message {
-    min-height: 1.5em;
-    margin-top: 8px;
-    color: #8f0d15;
-    font-weight: 650;
-  }
   .help {
+    margin-bottom: 8px;
     font-size: 16px;
+    line-height: 1.4;
   }
   a {
     color: inherit;
@@ -449,12 +409,9 @@ const url = new URL('757/', Astro.site!).href;
   .error:empty {
     display: none;
   }
-  #send,
-  .quiet {
+  #send {
     display: block;
     width: 100%;
-  }
-  #send {
     margin-top: 20px;
     padding: 18px 24px;
     font-size: 20px;
@@ -462,16 +419,6 @@ const url = new URL('757/', Astro.site!).href;
   #send:disabled {
     opacity: 0.65;
     cursor: progress;
-  }
-  .quiet,
-  .quiet:hover {
-    margin-top: 6px;
-    background: none;
-    color: inherit;
-    font-weight: 600;
-    font-size: 17px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
   }
   .privacy {
     margin-top: 14px;
@@ -505,7 +452,6 @@ const url = new URL('757/', Astro.site!).href;
     text-align: center;
   }
   @media (max-width: 480px) {
-    .row,
     .prompt {
       flex-direction: column;
       align-items: stretch;

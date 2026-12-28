@@ -24,4 +24,7 @@ console.log(
   '\uFEFF' +
     [columns, ...rows.map((row) => columns.map((c) => row[c]))].map((r) => r.map(cell).join(',')).join('\n'),
 );
-console.error(`${rows.length} inscritos`);
+const willing = rows.filter((row) => row.consentimento !== 'não').length;
+console.error(
+  `${rows.length} inscritos, ${willing} aceitam receber e-mail (consentimento diferente de "não")`,
+);

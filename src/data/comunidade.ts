@@ -3,7 +3,8 @@
 export const COMUNIDADE = {
   /**
    * The number at the end of the X post's link (x.com/TsenJonathan/status/<this>). Only that post opens the
-   * group. While it is empty, any post by the handle below does, so the page can go live before the post.
+   * group. While it is empty, any post by the handle below does, so the page can go live before the post,
+   * and the home page does not link to it yet.
    */
   postId: '',
   handle: 'TsenJonathan',
@@ -25,7 +26,9 @@ export const AREAS = [
 ] as const;
 
 /** Kept with each sign-up: which version of the consent text the person agreed to. Change it with the text. */
-export const CONSENT_VERSION = '2026-12-27';
+export const CONSENT_VERSION = '2026-12-28';
+/** Kept instead when the person did not tick the box: do not write to them. */
+export const NO_CONSENT = 'não';
 
 export const isEmail = (value: string) =>
   value.length <= 254 && /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@.,;<>"]{2,}$/.test(value);
