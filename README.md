@@ -42,7 +42,7 @@ src/
                      terminal.ts  the terminal and its commands
   components/        the page, section by section
   pages/             index, 404, resume.json, og.jpg (link preview), robots.txt
-worker/index.ts      saves the sign-ups of /757 in a D1 database (migrations/); the rest of the site is static
+worker/index.ts      saved the sign-ups of /757 in a D1 database (migrations/); the page stopped asking for them on 2026-12-31
 tools/inscritos.mjs  the sign-ups as a spreadsheet
 public/_headers      security headers and caching on Cloudflare
 ```

@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/archivo';
-import { AREAS, COMUNIDADE, GOALS } from '../data/comunidade';
-import { PROFILE } from '../data/resume';
+import { COMUNIDADE } from '../data/comunidade';
 
 const title = 'Comunidade 757 | Oportunidades na Gringa';
 const description =
@@ -52,15 +51,17 @@ const url = new URL('757/', Astro.site!).href;
         </p>
 
         <section id="gate">
-          <h1>Entra na Comunidade 757</h1>
-          <p>Leva menos de um minuto. No fim, o grupo e a skill abrem aqui mesmo.</p>
+          <h1>Pega a skill de graça</h1>
+          <p>
+            Ela acha o professor da sua área e escreve o e-mail com você. Cola o link e ela abre aqui mesmo.
+          </p>
           <noscript>Esta página precisa de JavaScript ligado.</noscript>
-          <form id="signup" novalidate>
+          <form id="open" novalidate>
             <div class="field">
-              <label for="link">Link do post do vídeo</label>
+              <label for="link">Link do post ou do vídeo que te trouxe aqui</label>
               <p class="help" id="link-help">
-                No X, toca em <b>compartilhar</b> e depois em <b>Copiar link</b>. Não achou o post?{' '}
-                <a href={`https://x.com/${COMUNIDADE.handle}`}>Ele está no meu perfil</a>.
+                No X ou no YouTube, toca em <b>compartilhar</b> e depois em <b>Copiar link</b>. Não achou o
+                post? <a href={`https://x.com/${COMUNIDADE.handle}`}>Ele está no meu perfil</a>.
               </p>
               <input
                 id="link"
@@ -71,94 +72,19 @@ const url = new URL('757/', Astro.site!).href;
                 placeholder="https://x.com/TsenJonathan/status/..."
                 aria-describedby="link-help link-error"
               />
-              <p class="error" id="link-error"></p>
+              <p class="error" id="link-error" role="alert"></p>
             </div>
-            <div class="field">
-              <label for="name">Nome completo</label>
-              <input
-                id="name"
-                type="text"
-                autocomplete="name"
-                autocapitalize="words"
-                maxlength="120"
-                aria-describedby="name-error"
-              />
-              <p class="error" id="name-error"></p>
-            </div>
-            <div class="field">
-              <label for="email">E-mail</label>
-              <input
-                id="email"
-                type="email"
-                inputmode="email"
-                autocomplete="email"
-                spellcheck="false"
-                maxlength="254"
-                placeholder="voce@email.com"
-                aria-describedby="email-error"
-              />
-              <p class="error" id="email-error"></p>
-            </div>
-            <fieldset aria-describedby="goals-error">
-              <legend>
-                O que você busca? <span>Pode marcar mais de um.</span>
-              </legend>
-              <div class="chips">
-                {GOALS.map((goal) => (
-                  <label>
-                    <input type="checkbox" name="goals" value={goal} />
-                    <span>{goal}</span>
-                  </label>
-                ))}
-              </div>
-              <p class="error" id="goals-error"></p>
-            </fieldset>
-            <fieldset aria-describedby="area-error">
-              <legend>Qual é a sua área?</legend>
-              <div class="chips">
-                {AREAS.map((area) => (
-                  <label>
-                    <input type="radio" name="area" value={area} />
-                    <span>{area}</span>
-                  </label>
-                ))}
-              </div>
-              <p class="error" id="area-error"></p>
-            </fieldset>
-            <div class="trap" aria-hidden="true">
-              <label for="site">Não preencha</label>
-              <input id="site" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <label class="consent">
-              <input type="checkbox" id="consent" />
-              <span>
-                Quero receber do Jonathan, por e-mail, oportunidades no exterior e novidades da comunidade
-                (opcional).
-              </span>
-            </label>
             <button type="submit" id="send">
-              Salvar e entrar
+              Abrir a skill
             </button>
-            <p class="error" id="signup-error" role="alert"></p>
           </form>
-          <p class="privacy">
-            Só o Jonathan usa esses dados: pra escolher o que divulgar no grupo e, se você marcou acima, pra
-            te escrever. Eles ficam guardados no Cloudflare, que hospeda este site, e não são vendidos nem
-            passados pra ninguém. Pra ver, corrigir ou apagar os seus, ou parar de receber, escreve pra{' '}
-            <a href={`mailto:${PROFILE.email}?subject=Comunidade%20757`}>{PROFILE.email}</a>.
-          </p>
         </section>
 
         <section id="inside" hidden>
           <h1 id="welcome" tabindex="-1">
-            Boa, pode entrar!
+            Boa, a skill é sua!
           </h1>
-          <h2>1. Entra no grupo</h2>
-          <p>Toda semana, eu divulgo uma oportunidade no exterior: estágio, bolsa, doutorado ou trabalho.</p>
-          <a class="button" id="whatsapp" href="#">
-            Entrar na Comunidade 757
-          </a>
-          <h2>2. Instala a skill</h2>
+          <h2>1. Instala a skill</h2>
           <p>
             Abre o Claude Code ou o Codex e cola isto. A skill é de graça; o Claude Code e o Codex têm os
             planos deles.
@@ -169,11 +95,24 @@ const url = new URL('757/', Astro.site!).href;
               Copiar
             </button>
           </div>
-          <h2>3. Diz o que você quer</h2>
+          <h2>2. Diz o que você quer</h2>
           <p>
             Numa conversa nova, escreve do seu jeito: "Quero um summer job. Faço biologia, 3º ano. Quero
             Canadá ou Portugal." Ela pergunta o que faltar, e nada é enviado sem você aprovar.
           </p>
+          <p class="more">
+            <a href={COMUNIDADE.skill}>Ver a skill no GitHub</a>
+          </p>
+          <div class="invite">
+            <h2>Quer receber oportunidades também?</h2>
+            <p>
+              Na Comunidade 757, no WhatsApp, toda semana eu mando oportunidades fora do Brasil: summer job,
+              estágio, mestrado, doutorado, bolsa e trabalho. É de graça, e entra quem quiser.
+            </p>
+            <a class="button" id="whatsapp" href="#">
+              Entrar na Comunidade 757
+            </a>
+          </div>
         </section>
         <div class="code" aria-hidden="true"></div>
       </div>
@@ -302,6 +241,9 @@ const url = new URL('757/', Astro.site!).href;
     outline: 3px solid #2456d6;
     outline-offset: 3px;
   }
+  #welcome:focus-visible {
+    outline: none;
+  }
   .help {
     margin-bottom: 8px;
     font-size: 16px;
@@ -334,72 +276,6 @@ const url = new URL('757/', Astro.site!).href;
   .field input {
     width: 100%;
   }
-  fieldset {
-    margin-top: 22px;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-  legend {
-    padding: 0;
-    font-weight: 720;
-    margin-bottom: 8px;
-  }
-  legend span {
-    font-weight: 450;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .chips label {
-    position: relative;
-    margin: 0;
-    cursor: pointer;
-  }
-  .chips input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .chips span {
-    display: block;
-    padding: 10px 16px;
-    border: 2px solid #0d1634;
-    border-radius: 999px;
-    font-weight: 650;
-    font-size: 17px;
-  }
-  .chips input:hover + span {
-    background: #ffdc6b;
-  }
-  .chips input:checked + span {
-    background: #0d1634;
-    color: #fff;
-  }
-  .chips input:focus-visible + span {
-    outline: 3px solid #2456d6;
-    outline-offset: 3px;
-  }
-  .consent {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    margin-top: 24px;
-    font-weight: 500;
-    font-size: 17px;
-    line-height: 1.4;
-    cursor: pointer;
-  }
-  .consent input {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    margin: 0;
-    accent-color: #0d1634;
-  }
   .error {
     margin-top: 6px;
     color: #8f0d15;
@@ -416,19 +292,13 @@ const url = new URL('757/', Astro.site!).href;
     padding: 18px 24px;
     font-size: 20px;
   }
-  #send:disabled {
-    opacity: 0.65;
-    cursor: progress;
+  .more {
+    margin-top: 10px;
   }
-  .privacy {
-    margin-top: 14px;
-    font-size: 15px;
-    line-height: 1.45;
-    overflow-wrap: anywhere;
-  }
-  .trap {
-    position: absolute;
-    left: -9999px;
+  .invite {
+    margin-top: 32px;
+    padding-top: 4px;
+    border-top: 2px dashed #0d1634;
   }
   .code {
     height: 40px;

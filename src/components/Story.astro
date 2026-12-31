@@ -9,7 +9,7 @@ import { LAST, SEA, STOPS, type Card } from '../data/stops';
 import Cut from './Cut.astro';
 
 // The way into Comunidade 757 opens together with the post on X.
-const invited = Boolean(COMUNIDADE.postId);
+const invited = COMUNIDADE.onHome;
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/companies/*.png', { eager: true });
 const logo = (key: string) => files[`../assets/companies/${key}.png`]!.default;
 // Each sheet lies on the one after it.
